@@ -1,0 +1,17 @@
+{
+  "expected": {
+    "routePattern": "\\/fees$",
+    "listPage": {
+      "headingVisible": true,
+      "studentSearchVisible": true
+    },
+    "paymentForm": {
+      "headingVisible": true,
+      "amountInputVisible": true,
+      "recordPaymentButtonVisible": true
+    }
+  },
+  "skipReasons": {
+    "noCollectibleBalance": "No collectible balance is available in this test account."
+  }
+}

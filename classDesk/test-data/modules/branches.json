@@ -1,0 +1,18 @@
+{
+  "expected": {
+    "routePattern": "\\/branches$"
+  },
+  "records": [
+    {
+      "name": "ClassDesk Automation North",
+      "address": "100 North Road, QA District"
+    },
+    {
+      "name": "ClassDesk Automation South",
+      "address": "200 South Road, QA District"
+    }
+  ],
+  "skipReasons": {
+    "nonChromium": "Branch creation persists data; run it once in Chromium to avoid duplicate records."
+  }
+}

@@ -1,0 +1,97 @@
+name: ClassSupport Playwright
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target non-production environment
+        required: true
+        type: choice
+        options:
+          - DEV
+          - QA
+          - UAT
+        default: QA
+      suite:
+        description: Test suite to run
+        required: true
+        type: choice
+        options:
+          - regression
+          - functional
+          - smoke
+        default: regression
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classsupport-${{ inputs.environment || 'DEV' }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Playwright (${{ inputs.environment || 'DEV' }} / ${{ inputs.suite || 'regression' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLASSDESK_ENV: ${{ inputs.environment || 'DEV' }}
+      CLASSDESK_BASE_URL_DEV: ${{ vars.CLASSDESK_BASE_URL_DEV }}
+      CLASSDESK_BASE_URL_QA: ${{ vars.CLASSDESK_BASE_URL_QA }}
+      CLASSDESK_BASE_URL_UAT: ${{ vars.CLASSDESK_BASE_URL_UAT }}
+      CLASSDESK_BASE_URL_PROD: ${{ vars.CLASSDESK_BASE_URL_PROD }}
+      CLASSDESK_EMAIL: ${{ github.event_name == 'workflow_dispatch' && secrets.CLASSDESK_EMAIL || '' }}
+      CLASSDESK_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.CLASSDESK_PASSWORD || '' }}
+      CLASSDESK_REFRESH_AUTH_STATE: 'true'
+      TEST_SUITE: ${{ inputs.suite || 'regression' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate workflow inputs
+        shell: bash
+        run: |
+          case "$CLASSDESK_ENV" in
+            DEV) test -n "$CLASSDESK_BASE_URL_DEV" || echo "DEV uses the configured default URL when no variable is set." ;;
+            QA) test -n "$CLASSDESK_BASE_URL_QA" || { echo "::error::Set Actions variable CLASSDESK_BASE_URL_QA."; exit 1; } ;;
+            UAT) test -n "$CLASSDESK_BASE_URL_UAT" || { echo "::error::Set Actions variable CLASSDESK_BASE_URL_UAT."; exit 1; } ;;
+            *) echo "::error::Only DEV, QA, and UAT are allowed."; exit 1 ;;
+          esac
+
+          if [[ "$TEST_SUITE" == "smoke" ]] && { [[ -z "$CLASSDESK_EMAIL" ]] || [[ -z "$CLASSDESK_PASSWORD" ]]; }; then
+            echo "::error::Smoke tests require CLASSDESK_EMAIL and CLASSDESK_PASSWORD Actions secrets."
+            exit 1
+          fi
+
+      - name: Run Playwright suite
+        run: node scripts/run-tests.js "$CLASSDESK_ENV" "$TEST_SUITE" --workers=1
+
+      - name: Upload Playwright report and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ inputs.environment || 'DEV' }}-${{ inputs.suite || 'regression' }}
+          path: |
+            reports/html/
+            reports/test-results/
+          if-no-files-found: warn
+          retention-days: 14

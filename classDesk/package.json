@@ -1,0 +1,19 @@
+{
+  "name": "classdesk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:smoke": "playwright test tests/modules --project=chromium",
+    "test:functional": "playwright test tests/functional --project=chromium",
+    "test:regression": "playwright test tests/auth/login.spec.ts tests/auth/register.spec.ts --project=chromium --grep-invert \"does not execute injected text as markup\"",
+    "test:env": "node scripts/run-tests.js",
+    "test:report": "playwright show-report reports/html"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}

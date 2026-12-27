@@ -1,0 +1,90 @@
+{
+  "expected": {
+    "routePattern": "\\/students$"
+  },
+  "records": [
+    {
+      "fullName": "ClassDesk QA Student 01",
+      "standard": "Class 1",
+      "mobile": "9991000001",
+      "fee": "11000",
+      "displayFee": "₹11,000",
+      "branchIndex": 0
+    },
+    {
+      "fullName": "ClassDesk QA Student 02",
+      "standard": "Class 2",
+      "mobile": "9991000002",
+      "fee": "12000",
+      "displayFee": "₹12,000",
+      "branchIndex": 1
+    },
+    {
+      "fullName": "ClassDesk QA Student 03",
+      "standard": "Class 3",
+      "mobile": "9991000003",
+      "fee": "13000",
+      "displayFee": "₹13,000",
+      "branchIndex": 0
+    },
+    {
+      "fullName": "ClassDesk QA Student 04",
+      "standard": "Class 4",
+      "mobile": "9991000004",
+      "fee": "14000",
+      "displayFee": "₹14,000",
+      "branchIndex": 1
+    },
+    {
+      "fullName": "ClassDesk QA Student 05",
+      "standard": "Class 5",
+      "mobile": "9991000005",
+      "fee": "15000",
+      "displayFee": "₹15,000",
+      "branchIndex": 0
+    },
+    {
+      "fullName": "ClassDesk QA Student 06",
+      "standard": "Class 1",
+      "mobile": "9991000006",
+      "fee": "16000",
+      "displayFee": "₹16,000",
+      "branchIndex": 1
+    },
+    {
+      "fullName": "ClassDesk QA Student 07",
+      "standard": "Class 2",
+      "mobile": "9991000007",
+      "fee": "17000",
+      "displayFee": "₹17,000",
+      "branchIndex": 0
+    },
+    {
+      "fullName": "ClassDesk QA Student 08",
+      "standard": "Class 3",
+      "mobile": "9991000008",
+      "fee": "18000",
+      "displayFee": "₹18,000",
+      "branchIndex": 1
+    },
+    {
+      "fullName": "ClassDesk QA Student 09",
+      "standard": "Class 4",
+      "mobile": "9991000009",
+      "fee": "19000",
+      "displayFee": "₹19,000",
+      "branchIndex": 0
+    },
+    {
+      "fullName": "ClassDesk QA Student 10",
+      "standard": "Class 5",
+      "mobile": "9991000010",
+      "fee": "20000",
+      "displayFee": "₹20,000",
+      "branchIndex": 1
+    }
+  ],
+  "skipReasons": {
+    "nonChromium": "Student creation persists data; run it once in Chromium to avoid duplicate records."
+  }
+}
